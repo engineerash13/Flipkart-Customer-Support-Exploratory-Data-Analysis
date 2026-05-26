@@ -1,160 +1,118 @@
-# 🛒 Flipkart Customer Support — Exploratory Data Analysis
+# Flipkart Customer Support EDA — CSAT & Agent Performance Analysis
 
-> **Analyzing 85,000+ customer support interactions to uncover satisfaction drivers, agent performance patterns, and operational bottlenecks**
+An Exploratory Data Analysis of Flipkart's customer support operations using 85,907 support interaction records. The project analyzes customer satisfaction scores (CSAT), agent performance across tenure and shift, issue category distribution, and channel effectiveness — delivering insights to improve service quality and reduce customer churn.
 
----
-
-## 📌 Project Overview
-
-Customer support is the backbone of e-commerce trust. This project performs a comprehensive **Exploratory Data Analysis (EDA)** on Flipkart's customer support interaction data to understand what drives customer satisfaction, how different support channels and agent profiles perform, and what operational improvements can reduce churn and improve the overall customer experience.
+**Author:** Ashwin Suryawanshi | **Type:** Individual Project
 
 ---
 
-## 🗂️ Dataset Description
+## Files in This Repository
 
-| Attribute | Details |
-|---|---|
-| **Dataset** | `Customer_support_data.csv` |
-| **Rows** | 85,907 |
-| **Columns** | 20 |
-| **Duplicates** | 0 |
+| File | Description |
+|------|-------------|
+| `EDA_On_Flipkart_Dataset_By_Ashwin_Suryawanshi.ipynb` | Full EDA notebook — 3-step data wrangling, 20+ Plotly charts across UBM framework |
 
-### Key Columns
+---
+
+## Tools & Technologies
+
+- **Python** — Pandas, NumPy
+- **Visualization** — Plotly Express, Plotly Graph Objects, Matplotlib, Seaborn
+- **Jupyter Notebook** — Google Colab
+
+---
+
+## Dataset
+
+**Source:** `Customer_support_data.csv`
+**Size:** 85,907 rows × 20 columns | 0 duplicate rows
 
 | Column | Description |
-|---|---|
-| `channel_name` | Support channel (Inbound, Outcall, etc.) |
-| `category` | Broad issue type (Order Related, Returns, Cancellations, etc.) |
-| `Sub-category` | Specific issue classification |
-| `Agent_name` | Support agent who handled the interaction |
-| `Supervisor` / `Manager` | Oversight hierarchy |
-| `Tenure Bucket` | Agent experience level (OJT, >90 days, etc.) |
-| `Agent Shift` | Morning / Evening shift |
-| `CSAT Score` | Customer Satisfaction Score (1–5) |
-| `Issue_reported at` | Timestamp of complaint |
+|--------|-------------|
+| `Unique id` | Unique identifier for each support interaction |
+| `channel_name` | Communication channel (Inbound, Outcall, etc.) |
+| `category` | Broad issue classification (Returns, Order Related, Refunds, etc.) |
+| `Sub-category` | Specific issue sub-type |
+| `Customer Remarks` | Customer feedback text — 66.53% missing |
+| `Order_id` | Order linked to the support request — 21.22% missing |
+| `order_date_time` | Order placement timestamp — 79.96% missing |
+| `Issue_reported at` | Timestamp of complaint raised |
 | `issue_responded` | Timestamp of agent response |
+| `Survey_response_Date` | Date of CSAT survey completion |
+| `Customer_City` | Customer location — 80.12% missing |
+| `Product_category` | Product category linked to issue — 79.98% missing |
+| `Item_price` | Price of item in the support request — 79.97% missing |
+| `connected_handling_time` | Time taken to handle issue — 99.72% missing |
+| `Agent_name` | Agent who handled the request |
+| `Supervisor` | Supervising agent's name |
+| `Manager` | Manager overseeing the support team |
+| `Tenure Bucket` | Agent experience level (On Job Training, 31–60 days, 61–90 days, >90 days) |
+| `Agent Shift` | Shift worked (Morning, Evening, Night, etc.) |
+| `CSAT Score` | Customer satisfaction score (1–5) — fully available |
 
 ---
 
-## 🎯 Business Objective
+## Data Wrangling
 
-Flipkart's support team handles millions of interactions. This EDA targets:
-
-- Identifying **what drives CSAT scores** up or down
-- Pinpointing **underperforming channels or categories**
-- Understanding **agent-level performance** patterns
-- Reducing **customer churn** caused by poor support experiences
-
----
-
-## 🧹 Data Wrangling Highlights
-
-### Missing Value Strategy
-
-| Column | Missing % | Action Taken |
-|---|---|---|
-| `Customer Remarks` | 66.53% | Dropped |
-| `Order Date & Time` | 79.96% | Dropped |
-| `Customer City` | 80.12% | Dropped |
-| `Product Category` | 79.98% | Dropped |
-| `Item Price` | 79.97% | Dropped |
-| `Connected Handling Time` | 99.72% | Dropped |
-| `CSAT Score` | Small % | Imputed with mean |
-
-> Columns with >70% missing data were removed to ensure analysis reliability. The fully-available **CSAT Score** column serves as the primary performance metric throughout.
+| Step | Action |
+|------|--------|
+| 1 | Dropped 6 columns with >70% missing values: Customer Remarks, order_date_time, Customer_City, Product_category, Item_price, connected_handling_time |
+| 2 | Filled remaining missing string values with 'Unknown'; filled numerical missing values with column mean |
+| 3 | Converted `CSAT Score` to numeric type; imputed remaining NaN values with mean |
 
 ---
 
-## 📊 Key Visualizations & Insights
+## Charts (20+ — UBM Framework)
 
-### ⭐ CSAT Score Distribution
-- Customer satisfaction is **polarized** — high volumes of both 5 (delighted) and 1 (furious) ratings, with minimal neutral responses
-- This bimodal pattern suggests customers either have **great or terrible** experiences — consistent mediocrity is rare
-- **Actionable:** Investigate root causes of 1-star ratings, which directly threaten brand loyalty and repeat business
+### Univariate Analysis
+| Chart | Type | Key Insight |
+|-------|------|-------------|
+| Distribution of CSAT Scores | Histogram | Highly polarised — majority scores are 5 (very satisfied) or 1 (very dissatisfied); scores 2–4 are rare |
+| Count of Issues by Category | Bar Chart | Returns and Order-Related issues dominate — highest complaint volume |
+| Agent Shift Distribution | Bar Chart | Morning shift handles the largest volume of support interactions |
+| Tenure Bucket Distribution | Bar Chart | Most agents are in the >90 days or On-Job Training buckets |
 
-### 📡 Channel Performance
-- A **single channel dominates 79.5%** of all interactions — a potential single point of failure
-- Secondary channel handles 17.3%, remaining channels combined account for just 3.2%
-- **Risk:** Over-dependence on one channel; invest in channel diversification and resilience
+### Bivariate Analysis
+| Chart | Type | Key Insight |
+|-------|------|-------------|
+| CSAT Score Distribution by Channel | Pie Chart | Single channel dominates 79.5% of CSAT interactions; one channel contributes only 3.2% |
+| CSAT Scores by Issue Category | Box Plot | Returns, Cancellations, and Refunds show widest spread; Offers & Cashback most consistent |
+| CSAT Score vs Agent Tenure | Violin Plot (by shift) | On-Job Training agents show inconsistent scores; agents >60 days concentrate around 4–5 |
+| Issue Count by Sub-category | Bar Chart | Identifies specific sub-issues driving the most complaints within top categories |
+| Agent Performance by CSAT | Bar Chart | Top-performing agents consistently score higher; significant variance in lower-performing agents |
+| Issues Reported by Hour | Line Chart | Reveals peak complaint hours for staffing optimization |
 
-### 📦 Issue Category Analysis
-- **Refunds and Cancellations** exhibit lower and more variable CSAT scores compared to general queries
-- Order-related issues are the most frequent category of complaints
-- **Actionable:** Prioritize automation and SLA improvements in refund and cancellation workflows
-
-### 👤 Agent & Shift Analysis
-- Agent experience level (Tenure Bucket) correlates with CSAT performance — **newer agents on OJT** tend to produce more variable scores
-- Shift-based patterns reveal potential for **workload rebalancing** between Morning and Evening shifts
-
-### 🔁 Issue Resolution Patterns
-- Supervisor and manager oversight structures show where escalation chains are **creating delays**
-- Response time analysis reveals bottlenecks between `Issue_reported at` and `issue_responded`
-
----
-
-## 🛠️ Tech Stack
-
-```python
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-import seaborn as sns
-import plotly.express as px
-import plotly.graph_objects as go
-from plotly.subplots import make_subplots
-import warnings
-```
-
-| Library | Purpose |
-|---|---|
-| Pandas & NumPy | Data manipulation & cleaning |
-| Matplotlib & Seaborn | Static charts |
-| Plotly | Interactive dashboards |
+### Multivariate Analysis
+| Chart | Type | Key Insight |
+|-------|------|-------------|
+| CSAT Score vs Tenure vs Shift | Violin Plot (multi) | Shift timing does not significantly impact CSAT; tenure is the dominant factor |
+| Category vs Channel Heatmap | Heatmap | Certain channels handle specific issue categories disproportionately |
+| Manager vs Team CSAT Average | Grouped Bar | Team-level performance variation reveals management effectiveness differences |
 
 ---
 
-## 📁 Project Structure
+## Key Insights
 
-```
-Flipkart-Customer-Support-EDA/
-├── EDA_On_Flipkart_Dataset_By_Ashwin_Suryawanshi.ipynb
-├── Customer_support_data.csv
-└── README.md
-```
-
----
-
-## 🔍 Analysis Workflow
-
-```
-Data Loading → Missing Value Handling → Feature Understanding
-    → Univariate Analysis (CSAT, Channel)
-    → Bivariate Analysis (Category vs CSAT, Agent vs CSAT)
-    → Multivariate Analysis (Shift + Tenure + CSAT)
-    → Business Recommendations
-```
+- **CSAT scores are polarised** — customers give 5 or 1, rarely in between; no neutral experiences
+- **Returns and Order-Related issues** are the #1 pain point — together they represent the majority of complaints
+- **On-Job Training agents** (new joiners) show the most inconsistent CSAT scores — training gap is clear
+- **Agent experience stabilises after 60 days** — scores concentrate around 4–5 after 60+ day tenure
+- **Agent shift has no significant impact** on CSAT — time of day is not a service quality driver
+- **One channel dominates 79.5%** of support interactions — over-concentration creates a single point of failure
+- **Refund and cancellation categories** produce the most low-score outliers — process improvement needed
 
 ---
 
-## 💡 Business Recommendations
+## Business Recommendations
 
-- **Investigate 1-star CSAT patterns** — common triggers include delays, incorrect resolutions, and poor communication
-- **Diversify support channels** — reduce dependency on the dominant single channel
-- **Improve OJT agent training** — newer agents show higher score variability; targeted coaching can reduce this
-- **Automate refund & cancellation workflows** — these categories consistently underperform on satisfaction
-- **Balance agent shifts** — data suggests unequal workload distribution across shifts, impacting quality
-
----
-
-## 👨‍💻 Author
-
-**Ashwin Suryawanshi**
-*EDA Capstone Project | Individual Contribution*
-
-> 📌 Flipkart Customer Support — Exploratory Data Analysis on CSAT Scores, Agent Performance & Channel Insights
+1. **Improve onboarding training** — On-Job Training agents have inconsistent CSAT; structured 30-day coaching reduces early-stage poor ratings
+2. **Fix returns and cancellations process** — top 2 complaint categories; reducing friction here would most directly improve overall CSAT
+3. **Diversify support channels** — 79.5% reliance on one channel is a risk; develop multi-channel support capacity
+4. **Deploy experienced agents for high-value categories** — Route refund and cancellation cases to >60-day tenure agents
+5. **Track agent-level CSAT scores** — significant agent variance suggests individual coaching opportunities
 
 ---
 
-## 📜 License
+## Topics
 
-This project is for educational and analytical purposes only.
+`eda` `python` `plotly` `customer-support` `csat` `data-analysis` `pandas` `flipkart` `agent-performance` `e-commerce`
